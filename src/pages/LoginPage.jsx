@@ -1,33 +1,12 @@
-import { Field, Formik } from "formik";
+import LoginForm from "../components/LoginForm";
+
 
 const LoginPage = () => {
-  const handleSubmit = (values, actions) => {
-    actions.resetForm();
-  };
+  
 
   return (
     <div>
-      <Formik
-        initialValues={{
-          name: "",
-          email: "",
-          password: "",
-        }}
-        onSubmit={handleSubmit}
-      >
-        <Form>
-          <label htmlFor="name"> Name</label>
-          <Field id="name" name="name" placeholder="Name" />
-
-          <label htmlFor="email">Email</label>
-          <Field id="email" name="email" placeholder="Email"></Field>
-
-          <label htmlFor="password"></label>
-          <Field id="password" name="password" placeholder="password"></Field>
-
-          <button type="submit">Login</button>
-        </Form>
-      </Formik>
+      <LoginForm/>
     </div>
   );
 };

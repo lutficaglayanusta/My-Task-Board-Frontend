@@ -3,6 +3,7 @@ import { lazy, Suspense } from 'react'
 import './App.css'
 import { Route, Routes } from 'react-router-dom'
 import PrivateRoute from './components/PrivateRoute'
+import RestrictedRoute from './components/RestrictedRoute';
 
 
 const LoginPage = lazy(() => import("./pages/LoginPage"));
@@ -18,8 +19,8 @@ function App() {
       <Suspense fallback={null}>
         <Routes>
           <Route path='/home' element={<HomePage/>}></Route>
-          <Route path='/login' element={<PrivateRoute redirectTo="/home" component={<LoginPage/>} />} />
-          <Route path='/register' element={<PrivateRoute redirectTo="/home" component={<RegisterPage/>} />} />
+          <Route path='/login' element={<RestrictedRoute redirectTo="/home" component={<LoginPage/>} />} />
+          <Route path='/register' element={<RestrictedRoute redirectTo="/home" component={<RegisterPage/>} />} />
         </Routes>
      </Suspense>
     </>
